@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff8ec">
+  <title>くるくるスピン｜無料オンラインルーレット作成・電飾＆効果音付き抽選ツール</title>
+  <meta name="description" content="電飾ライトと効果音で盛り上がる無料オンラインルーレット「くるくるスピン」。ランチ決め・順番決め・罰ゲーム・イベント抽選まで、好きな項目を自由に入力してURL共有も可能。登録不要ですぐ回せます。">
+  <meta name="keywords" content="ルーレット 無料,オンライン ルーレット,ウェブ ルーレット,抽選 ルーレット,ランチ ルーレット,順番決め ルーレット">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://kurukuru-spin.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="くるくるスピン">
+  <meta property="og:title" content="くるくるスピン｜電飾＆効果音付きの無料オンラインルーレット">
+  <meta property="og:description" content="迷ったら回して決めよう！好きな項目でカスタムできる無料Webルーレット。">
+  <meta property="og:url" content="https://kurukuru-spin.pages.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"くるくるスピン 無料オンラインルーレット","url":"https://kurukuru-spin.pages.dev/","applicationCategory":"UtilitiesApplication","operatingSystem":"All","description":"項目自由編集・プリセット・重複なしモード・効果音付きの無料オンラインルーレット","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"抽選に偏りはありますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。ブラウザーの暗号学的乱数（crypto.getRandomValues）で停止位置を決めているため公平です。"}},{"@type":"Question","name":"作ったルーレットを友達にシェアできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。「共有URLをコピー」ボタンから、入力済みの項目を含んだリンクをそのまま送れます。"}}]}</script>
+  <style>
+    :root {
+      --bg: #fff8ec;
+      --ink: #18181b;
+      --coral: #ff4d4d;
+      --yellow: #ffd166;
+      --mint: #06d6a0;
+      --blue: #3a86ff;
+      --card: #ffffff;
+      --shadow: 5px 5px 0 #18181b;
+      --sans: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+      --pop: "Dela Gothic One", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(24, 24, 27, 0.08) 1.4px, transparent 1.4px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.75;
+    }
+    .wrap { width: min(100% - 28px, 1080px); margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--pop);
+      font-size: 1.35rem;
+    }
+    .badge-pop {
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .hero-head { text-align: center; padding: 10px 0 26px; }
+    .hero-head h1 {
+      margin: 0 0 8px;
+      font-family: var(--pop);
+      font-size: clamp(1.9rem, 5vw, 3.1rem);
+      line-height: 1.2;
+      color: var(--ink);
+      text-shadow: 3px 3px 0 var(--yellow);
+    }
+    .hero-head p { margin: 0; font-weight: 700; color: #444; }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+    .neo-box {
+      background: var(--card);
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 26px 22px;
+    }
+    .result-ticker {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      background: var(--yellow);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      font-family: var(--pop);
+      font-size: clamp(1.08rem, 2.8vw, 1.45rem);
+      text-align: center;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .wheel-stage {
+      position: relative;
+      width: min(100%, 430px);
+      aspect-ratio: 1;
+      margin: 0 auto 22px;
+    }
+    #wheel-canvas { width: 100%; height: 100%; display: block; }
+    .pointer-arm {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform-origin: 50% 8px;
+      transform: translateX(-50%) rotate(0deg);
+      width: 0;
+      height: 0;
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-top: 34px solid var(--coral);
+      filter: drop-shadow(0 3px 0 var(--ink));
+      z-index: 6;
+      transition: transform 0.06s ease-out;
+    }
+    .pointer-arm.kick { transform: translateX(-50%) rotate(-18deg); }
+    .hub-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 4px solid var(--ink);
+      background: var(--coral);
+      color: #fff;
+      font-family: var(--pop);
+      font-size: 0.95rem;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--ink);
+      z-index: 5;
+      transition: transform 0.12s;
+    }
+    .hub-btn:hover { transform: translate(-50%, -52%) scale(1.05); }
+    .hub-btn:active { transform: translate(-50%, -48%) scale(0.97); }
+
+    .btn-pop {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 10px 26px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      background: var(--coral);
+      color: #fff;
+      font-family: var(--pop);
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .btn-pop:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn-pop:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .btn-pop.alt { background: var(--mint); color: var(--ink); font-family: var(--sans); font-weight: 900; min-height: 44px; font-size: 0.9rem; }
+    .btn-pop.white { background: #fff; color: var(--ink); font-family: var(--sans); font-weight: 900; min-height: 44px; font-size: 0.9rem; }
+
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+    .preset-btn {
+      padding: 6px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--bg);
+      font: 900 0.82rem var(--sans);
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .preset-btn:hover { background: var(--yellow); }
+
+    textarea {
+      width: 100%;
+      min-height: 190px;
+      padding: 12px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
+      font: 700 0.95rem/1.7 var(--sans);
+      background: #fffdf8;
+      resize: vertical;
+    }
+    .toggle-row { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 18px; font-weight: 700; font-size: 0.9rem; }
+    .toggle-row label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .toggle-row input { width: 18px; height: 18px; accent-color: var(--coral); }
+
+    .seo-section {
+      background: #fff;
+      border-top: 3px solid var(--ink);
+      padding: 50px 0;
+    }
+    .seo-section h2 { font-family: var(--pop); font-size: 1.35rem; margin: 0 0 12px; }
+    .faq-grid { display: grid; gap: 12px; margin-top: 18px; }
+    .faq-card { border: 2.5px solid var(--ink); border-radius: 14px; padding: 14px 18px; background: var(--bg); box-shadow: 3px 3px 0 var(--ink); }
+    .faq-card h3 { margin: 0 0 4px; font-size: 0.98rem; }
+    .faq-card p { margin: 0; font-size: 0.9rem; color: #333; }
+
+    footer {
+      background: var(--ink);
+      color: #fff;
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+    .sisters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; margin: 12px 0 18px; }
+    .sisters a { color: var(--yellow); text-decoration: none; border: 1.5px solid rgba(255, 209, 102, 0.45); border-radius: 999px; padding: 4px 12px; font-size: 0.8rem; font-weight: 700; }
+    .sisters a:hover { background: var(--yellow); color: var(--ink); }
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
+    @media (max-width: 860px) { .stage-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <header class="wrap topbar">
+    <a class="brand" href="/">🎡 くるくるスピン</a>
+    <span class="badge-pop">無料・登録不要・公平抽選</span>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-head">
+      <h1>迷ったら、回して決めよう！</h1>
+      <p>電飾ライト＆効果音つきのカスタム・オンラインルーレット</p>
+    </div>
+
+    <div class="stage-grid">
+      <section class="neo-box">
+        <div class="result-ticker" id="result-ticker" aria-live="polite">真ん中の「SPIN」でスタート！</div>
+        <div class="wheel-stage">
+          <div class="pointer-arm" id="pointer-arm" aria-hidden="true"></div>
+          <canvas id="wheel-canvas" width="840" height="840" aria-label="ルーレット盤面"></canvas>
+          <button type="button" id="hub-btn" class="hub-btn">SPIN!</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+          <button type="button" id="spin-btn" class="btn-pop">ルーレットを回す！</button>
+          <button type="button" id="shuffle-btn" class="btn-pop white">順番シャッフル</button>
+        </div>
+      </section>
+
+      <section class="neo-box">
+        <h2 style="margin:0 0 6px;font-size:1.08rem;font-weight:900;">⚡ すぐ使えるプリセット</h2>
+        <div class="presets">
+          <button type="button" class="preset-btn" data-p="lunch">🍜 今日のごはん</button>
+          <button type="button" class="preset-btn" data-p="weekend">🌈 休日の予定</button>
+          <button type="button" class="preset-btn" data-p="yesno">⭕ YES / NO</button>
+          <button type="button" class="preset-btn" data-p="order">🔢 発表順</button>
+          <button type="button" class="preset-btn" data-p="party">🎤 罰ゲーム</button>
+          <button type="button" class="preset-btn" data-p="trip">✈️ 国内旅行</button>
+        </div>
+        <label for="items-box" style="display:block;font-weight:900;font-size:0.9rem;margin-bottom:6px;">項目を入力（1行に1つ・最大24件）</label>
+        <textarea id="items-box" spellcheck="false">ラーメン
+カレー
+お寿司
+パスタ
+焼肉
+ハンバーガー
+定食
+うどん</textarea>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="sound-on" checked> チチチッ…ジャン！の効果音を鳴らす</label>
+          <label><input type="checkbox" id="remove-hit"> 当たった項目を自動で外す（重複なし抽選）</label>
+        </div>
+        <button type="button" id="share-btn" class="btn-pop alt" style="width:100%;">🔗 このルーレットの共有URLをコピー</button>
+        <div style="margin-top:20px;">
+          <h3 style="margin:0 0 6px;font-size:0.95rem;">抽選履歴</h3>
+          <ul id="hist-list" style="list-style:none;padding:0;margin:0;font-size:0.88rem;"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="seo-section">
+    <div class="wrap">
+      <h2>くるくるスピンの使い方と特徴</h2>
+      <p>「くるくるスピン」は、スマホやPCのブラウザーだけで即座に使える無料のカスタムルーレットです。今日のお昼ごはん決めから、イベントの当選者抽選、ゲームの罰ゲームや発表の順番決めまで幅広く活躍します。</p>
+      <div class="faq-grid">
+        <article class="faq-card"><h3>Q. ルーレットの確率は本当に公平ですか？</h3><p>はい。暗号学的に安全な乱数（crypto.getRandomValues）を使用して回転量を決めているため、すべての項目が同じ確率で当たります。</p></article>
+        <article class="faq-card"><h3>Q. 重複なしモードはどのように使えますか？</h3><p>チェックを入れると、当選した項目が自動的にリストから外れるため、順番決めやビンゴ風の抽選に便利です。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div style="font-weight:900;">関連あそびサイト</div>
+      <nav class="sisters" aria-label="関連サイト">
+        <a href="https://suikyo-mikuji.pages.dev/">🎏 水鏡みくじ（おみくじ）</a>
+        <a href="https://kokoro-prism.pages.dev/">💎 ココロプリズム（性格診断）</a>
+        <a href="https://tokiyomi-days.pages.dev/">⏳ トキヨミ（イベントカウントダウン）</a>
+        <a href="https://kusutto-museum.pages.dev/">😂 クスッと美術館（おもしろ画像集）</a>
+      </nav>
+      <small>© 2026 くるくるスピン（KURUKURU SPIN）</small>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const canvas = document.getElementById("wheel-canvas");
+    const ctx = canvas.getContext("2d");
+    const ptr = document.getElementById("pointer-arm");
+    const ticker = document.getElementById("result-ticker");
+    const box = document.getElementById("items-box");
+    const soundEl = document.getElementById("sound-on");
+    const remEl = document.getElementById("remove-hit");
+    const histEl = document.getElementById("hist-list");
+
+    const COLORS = ["#ff4d4d", "#ffd166", "#06d6a0", "#3a86ff", "#ff8fab", "#fb8500", "#8338ec", "#2ec4b6"];
+    const PRESETS = {
+      lunch: ["ラーメン", "カレー", "お寿司", "パスタ", "焼肉", "ハンバーガー", "定食", "うどん"],
+      weekend: ["映画館", "カフェ巡り", "ショッピング", "公園さんぽ", "温泉・銭湯", "おうち昼寝"],
+      yesno: ["YES!", "NO!", "今すぐやる!", "明日考える", "全力でYES!", "別の案にする"],
+      order: ["1番目", "2番目", "3番目", "4番目", "5番目", "6番目"],
+      party: ["モノマネ披露", "最近の一番の失敗", "隣の人の良い所3つ", "1分スピーチ", "飲み物おごり", "セーフ（免除）"],
+      trip: ["京都", "沖縄", "北海道", "金沢", "箱根", "福岡", "大阪", "軽井沢"]
+    };
+
+    if (location.hash.startsWith("#items=")) {
+      try { const v = decodeURIComponent(location.hash.slice(7)); if (v.trim()) box.value = v; } catch (_) {}
+    }
+
+    let items = [], angle = 0, spinning = false, hist = [], bulbTick = 0;
+    let actx = null;
+    function beep(f, dur = 0.04, type = "triangle") {
+      if (!soundEl.checked) return;
+      try {
+        const C = window.AudioContext || window.webkitAudioContext;
+        if (!actx) actx = new C();
+        if (actx.state === "suspended") actx.resume();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(0.08, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+        o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
+      } catch (_) {}
+    }
+    function fanfare() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.22), i * 85)); }
+    function randInt(m) { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % m; }
+
+    function burst() {
+      const c = document.getElementById("confetti"), g = c.getContext("2d");
+      c.width = innerWidth; c.height = innerHeight;
+      const ps = Array.from({ length: 90 }, () => ({
+        x: c.width * (0.25 + Math.random() * 0.5), y: c.height * 0.35,
+        vx: (Math.random() - 0.5) * 16, vy: -Math.random() * 14 - 4,
+        s: 7 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.28,
+        col: COLORS[Math.floor(Math.random() * COLORS.length)], life: 1
+      }));
+      let f = 0;
+      (function loop() {
+        f++; g.clearRect(0, 0, c.width, c.height);
+        for (const p of ps) {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.38; p.r += p.vr; p.life -= 0.012;
+          if (p.life > 0) { g.save(); g.globalAlpha = p.life; g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.col; g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6); g.restore(); }
+        }
+        if (f < 130) requestAnimationFrame(loop); else g.clearRect(0, 0, c.width, c.height);
+      })();
+    }
+
+    function parse() {
+      items = box.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 24);
+      if (items.length < 2) items = ["あたり", "もう一回"];
+    }
+
+    function draw() {
+      const S = canvas.width, cx = S / 2, cy = S / 2, R = S / 2 - 44;
+      ctx.clearRect(0, 0, S, S);
+
+      // Outer carnival dark rim + blinking marquee bulbs
+      ctx.beginPath(); ctx.arc(cx, cy, R + 34, 0, Math.PI * 2);
+      ctx.fillStyle = "#18181b"; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, R + 24, 0, Math.PI * 2);
+      ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 4; ctx.stroke();
+
+      const bulbs = 16;
+      for (let i = 0; i < bulbs; i++) {
+        const a = (i / bulbs) * Math.PI * 2;
+        const bx = cx + Math.cos(a) * (R + 18);
+        const by = cy + Math.sin(a) * (R + 18);
+        const lit = (i + bulbTick) % 2 === 0;
+        ctx.beginPath(); ctx.arc(bx, by, 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = lit ? "#fff3b0" : "#52525b";
+        ctx.fill();
+        if (lit) {
+          ctx.beginPath(); ctx.arc(bx, by, 13, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 230, 120, 0.28)";
+          ctx.fill();
+        }
+      }
+
+      const n = items.length, arc = (Math.PI * 2) / n;
+      for (let i = 0; i < n; i++) {
+        const st = angle + i * arc - Math.PI / 2, en = st + arc;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, st, en); ctx.closePath();
+        ctx.fillStyle = COLORS[i % COLORS.length]; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = "#18181b"; ctx.stroke();
+
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(st + arc / 2);
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        const darkText = (i % COLORS.length === 1 || i % COLORS.length === 2 || i % COLORS.length === 4);
+        ctx.fillStyle = darkText ? "#18181b" : "#ffffff";
+        const fs = n > 14 ? 22 : n > 8 ? 26 : 31;
+        ctx.font = `900 ${fs}px "Zen Maru Gothic", sans-serif`;
+        const lbl = items[i].length > 9 ? items[i].slice(0, 8) + "…" : items[i];
+        ctx.fillText(lbl, R - 26, 0);
+        ctx.restore();
+      }
+    }
+
+    function hitIndex(a) {
+      const n = items.length, arc = (Math.PI * 2) / n;
+      const norm = (((-a) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      return Math.floor(norm / arc) % n;
+    }
+
+    function spin() {
+      if (spinning) return;
+      parse();
+      spinning = true;
+      ticker.textContent = "くるくる抽選中…！";
+      const startA = angle;
+      const delta = (7 + randInt(4)) * Math.PI * 2 + (randInt(36000) / 36000) * Math.PI * 2;
+      const dur = 4300, t0 = performance.now();
+      let prev = hitIndex(angle);
+
+      function step(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const ease = 1 - Math.pow(1 - p, 3.5);
+        angle = startA + delta * ease;
+        const cur = hitIndex(angle);
+        if (cur !== prev) {
+          prev = cur;
+          bulbTick++;
+          beep(640 + (cur % 5) * 45, 0.03);
+          ptr.classList.add("kick");
+          setTimeout(() => ptr.classList.remove("kick"), 55);
+        }
+        draw();
+        if (p < 1) requestAnimationFrame(step);
+        else {
+          spinning = false;
+          const idx = hitIndex(angle), win = items[idx];
+          ticker.textContent = `🎉 「${win}」 に決定！`;
+          fanfare(); burst();
+          hist.unshift(win);
+          histEl.innerHTML = hist.slice(0, 10).map((x, i) => `<li style="padding:5px 0;border-bottom:1.5px dashed #ddd;display:flex;justify-content:space-between;"><span>${hist.length - i}回目</span><strong>${x}</strong></li>`).join("");
+          if (remEl.checked && items.length > 2) {
+            box.value = items.filter((_, i) => i !== idx).join("\n");
+            setTimeout(() => { parse(); draw(); }, 700);
+          }
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    setInterval(() => { if (!spinning) { bulbTick++; draw(); } }, 650);
+    box.addEventListener("input", () => { parse(); draw(); });
+    document.getElementById("spin-btn").addEventListener("click", spin);
+    document.getElementById("hub-btn").addEventListener("click", spin);
+    document.getElementById("shuffle-btn").addEventListener("click", () => {
+      parse();
+      for (let i = items.length - 1; i > 0; i--) { const j = randInt(i + 1); [items[i], items[j]] = [items[j], items[i]]; }
+      box.value = items.join("\n"); draw();
+    });
+    document.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => {
+      box.value = PRESETS[b.dataset.p].join("\n"); parse(); draw();
+      ticker.textContent = `${b.textContent} をセット！`;
+    }));
+    document.getElementById("share-btn").addEventListener("click", async () => {
+      const u = location.origin + location.pathname + "#items=" + encodeURIComponent(box.value.trim());
+      try { await navigator.clipboard.writeText(u); ticker.textContent = "共有URLをコピーしました！"; }
+      catch (_) { ticker.textContent = "コピーできませんでした"; }
+    });
+
+    parse(); draw();
+  })();
+  </script>
+</body>
+</html>
